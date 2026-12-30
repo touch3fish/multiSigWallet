@@ -95,12 +95,32 @@ forge create src/multiSigWallet.sol:MultiSigWallet \
   --constructor-args "[0xOwner1,0xOwner2,0xOwner3]" 2
 ```
 
+### 前端
+
+前端位于 `frontend/`，基于 Next.js、Tailwind CSS 和 Ethers.js，可连接 MetaMask 管理已部署的多签钱包。
+
+```shell
+cd frontend
+cp env.example .env.local
+npm install
+npm run dev
+```
+
+启动后打开 [http://localhost:3000](http://localhost:3000)。部署合约后，把地址填入 `.env.local` 对应网络变量，或在页面中手动输入合约地址。
+
+本地开发可先启动 Anvil：
+
+```shell
+anvil
+```
+
 ## 目录结构
 
 ```text
 src/multiSigWallet.sol   多签钱包合约
+frontend/                Next.js 前端
 foundry.toml             Foundry 配置
-lib/forge-std          Foundry 标准库
+lib/forge-std            Foundry 标准库
 ```
 
 ## 许可证
